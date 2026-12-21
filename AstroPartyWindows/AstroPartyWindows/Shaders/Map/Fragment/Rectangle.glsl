@@ -6,7 +6,7 @@ in vec2 v_pos;
 in vec2 size;
 uniform int properties;
 
-#define BORDER				0.04f
+#define BORDER				0.02f
 
 #define BASIC_COLOR			vec4(0.6f, 0.1f, 0.2f, 1.0f)
 #define UBBREAKABLE_COLOR	vec4(0.4f, 0.4f, 0.1f, 1.0f)
@@ -21,7 +21,8 @@ uniform int properties;
 
 void main()
 {
-	if(abs(v_pos.x) < (1.0f - BORDER / size.x) && abs(v_pos.y) < (1.0f - BORDER / size.y))
+	if(abs(v_pos.x) < (1.0f - BORDER / size.x) && abs(v_pos.y) < (1.0f - BORDER / size.y) ||
+	   abs(v_pos.x) > (1.0f + BORDER / size.x) || abs(v_pos.y) > (1.0f + BORDER / size.y))
 	{
 		discard;
 	}
@@ -35,7 +36,7 @@ void main()
 	{
 		frag_color = vec4(0.0f);
 	}
-	
+
 	if((properties & UNBREAKABLE) == 0)
 	{
 		frag_color += UBBREAKABLE_COLOR;
