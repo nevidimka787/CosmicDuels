@@ -218,13 +218,13 @@ void OpenGL::ProcessInput(GLFWwindow* window)
         CallControleMenuFunction(*game_p__current_active_menu, cursor_current_position, left_mouse_button_pressed_status);
 #endif // OPEN_GL_REALIZATION__SHIPS_CONTROLLED_BY_SCREEN_BUTTONS == true
     }
-    if (glfwGetKey(window, GLFW_KEY_BACKSPACE) == GLFW_PRESS && (button_commands & OPEN_GL_REALIZATION_COMMAND_BACK) == OPEN_GL_REALIZATION_COMMAND_NOTHING)
+    if (glfwGetKey(window, MENU_BACK_BUTTON) == GLFW_PRESS && (button_commands & OPEN_GL_REALIZATION_COMMAND_BACK) == OPEN_GL_REALIZATION_COMMAND_NOTHING)
     {
         update_menu = OPEN_GL_REALIZATION_FRAMES_AFTER_CALLBACK_COUNT;
         button_commands |= OPEN_GL_REALIZATION_COMMAND_BACK;
         object_p__menu_functions->Back();
     }
-    else if (glfwGetKey(window, GLFW_KEY_BACKSPACE) == GLFW_RELEASE && (button_commands & OPEN_GL_REALIZATION_COMMAND_BACK) != OPEN_GL_REALIZATION_COMMAND_NOTHING)
+    else if (glfwGetKey(window, MENU_BACK_BUTTON) == GLFW_RELEASE && (button_commands & OPEN_GL_REALIZATION_COMMAND_BACK) != OPEN_GL_REALIZATION_COMMAND_NOTHING)
     {
         update_menu = OPEN_GL_REALIZATION_FRAMES_AFTER_CALLBACK_COUNT;
         button_commands &= OPEN_GL_REALIZATION_COMMAND_FULL - OPEN_GL_REALIZATION_COMMAND_BACK;
