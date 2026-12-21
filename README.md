@@ -13,6 +13,7 @@ Actual file: https://cloud.mail.ru/public/Yv3r/vKq1YNcM7
 Use Visual Studio 2022 for compiling and debugging the project.
 The release version of the game starts up without a console.
 ## Linux
+`libglfw3-dev` and `libglew-dev` are required. Use `sudo apt install libglew-dev libglfw3-dev` for debian systems.
 Use VSCode for compiling and debugging the project. Or use make for compiling only.
 Use `install.sh` to extract release files.
 
