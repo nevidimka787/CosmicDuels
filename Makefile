@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -g -IAstroPartyWindows/ALLIncludes
+CXXFLAGS = -std=c++17 -O3 -march=native -mtune=native -flto=auto -DNDEBUG -g -IAstroPartyWindows/ALLIncludes
 LDFLAGS = -lGLEW -lglfw -lpthread -ldl
 
 SRC := $(wildcard AstroPartyWindows/AstroPartyWindows/*.cpp) \
