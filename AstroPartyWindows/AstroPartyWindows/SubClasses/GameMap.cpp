@@ -986,6 +986,109 @@ void Game::Event13()
 	}
 }
 
+#define MAP_ACCELERATOR__CIRCLES_COUNT 3
+#define MAP_ACCELERATOR__POLYGONS_COUNT 8
+#define MAP_ACCELERATOR__CENTER (6.f)
+#define MAP_ACCELERATOR__SIZE (2.f)
+#define MAP_ACCELERATOR__FORCE (0.01f)
+
+void Game::Event14()
+{
+	const GameTypes::tic_t local_timer = global_timer % 1200;
+	const int cutters = (int)map.polygons_array[4].exist + (int)map.polygons_array[5].exist + (int)map.polygons_array[6].exist + (int)map.polygons_array[7].exist;
+	if (cutters > 0) {
+		if (local_timer == 0) {
+			map.circles_array[1].exist = false;
+			map.circles_array[2].exist = false;
+		}
+		if (local_timer == 300) {
+			map.polygons_array[4].SetProperties(MAP_PROPERTY_AGGRESSIVE | MAP_PROPERTY_KILLER);
+			map.polygons_array[5].SetProperties(MAP_PROPERTY_AGGRESSIVE | MAP_PROPERTY_KILLER);
+			map.polygons_array[6].SetProperties(MAP_PROPERTY_AGGRESSIVE | MAP_PROPERTY_KILLER);
+			map.polygons_array[7].SetProperties(MAP_PROPERTY_AGGRESSIVE | MAP_PROPERTY_KILLER);
+		}
+		if (local_timer == 400) {
+			map.circles_array[1].exist = true;
+			map.circles_array[2].exist = true;
+			if (cutters <= 2) {
+				map.circles_array[1].SetProperties(MAP_PROPERTY_UNBREAKABLE | MAP_PROPERTY_AGGRESSIVE | MAP_PROPERTY_KILLER);
+				map.circles_array[2].SetProperties(MAP_PROPERTY_UNBREAKABLE | MAP_PROPERTY_AGGRESSIVE | MAP_PROPERTY_KILLER);
+			}
+		}
+		if (400 < local_timer && local_timer < 600)
+		{
+			map.circles_array[1].SetRadius(MAP_ACCELERATOR__SIZE / 2.f + (local_timer - 400) / 200.f * 0.1f);
+			map.circles_array[2].SetRadius(MAP_ACCELERATOR__SIZE / 2.f - (local_timer - 400) / 200.f * 0.1f);
+		}
+		if (local_timer == 800) {
+			if (asteroids_count < 3) {
+				AddEntity(Asteroid(MAP_ACCELERATOR__CENTER, 0.f, GenerateRandomInventory(BONUS_BUFF, 2, 2, 1, 3), ASTEROID_SIZE_MEDIUM));
+			}
+		}
+		if (local_timer == 801) {
+			Vec2F dir = Vec2F(MAP_ACCELERATOR__SIZE / 2.f, 0.f).Rotate(M_PI / 12.f);
+			for (int i = 0; i < 4; ++i) {
+				AddEntity(Asteroid(Vec2F(MAP_ACCELERATOR__CENTER) + dir, 0.f, GenerateRandomInventory(BONUS_BONUS, 0, 1, 0, 1), ASTEROID_SIZE_SMALL));
+				dir.RotateThis(M_PI_2);
+			}
+		}
+		if (local_timer == 802) {
+			Vec2F dir = Vec2F(MAP_ACCELERATOR__SIZE / 2.f, 0.f).Rotate(3 * M_PI / 12.f);
+			for (int i = 0; i < 4; ++i) {
+				AddEntity(Asteroid(Vec2F(MAP_ACCELERATOR__CENTER) + dir, 0.f, GenerateRandomInventory(BONUS_BONUS, 0, 1, 0, 1), ASTEROID_SIZE_SMALL));
+				dir.RotateThis(M_PI_2);
+			}
+		}
+		if (local_timer == 803) {
+			Vec2F dir = Vec2F(MAP_ACCELERATOR__SIZE / 2.f, 0.f).Rotate(5 * M_PI / 12.f);
+			for (int i = 0; i < 4; ++i) {
+				AddEntity(Asteroid(Vec2F(MAP_ACCELERATOR__CENTER) + dir, 0.f, GenerateRandomInventory(BONUS_BONUS, 0, 1, 0, 1), ASTEROID_SIZE_SMALL));
+				dir.RotateThis(M_PI_2);
+			}
+		}
+		if (local_timer == 1100) {
+			map.polygons_array[4].SetProperties(MAP_PROPERTY_AGGRESSIVE | MAP_PROPERTY_KILLER | MAP_PROPERTY_UNBREAKABLE);
+			map.polygons_array[5].SetProperties(MAP_PROPERTY_AGGRESSIVE | MAP_PROPERTY_KILLER | MAP_PROPERTY_UNBREAKABLE);
+			map.polygons_array[6].SetProperties(MAP_PROPERTY_AGGRESSIVE | MAP_PROPERTY_KILLER | MAP_PROPERTY_UNBREAKABLE);
+			map.polygons_array[7].SetProperties(MAP_PROPERTY_AGGRESSIVE | MAP_PROPERTY_KILLER | MAP_PROPERTY_UNBREAKABLE);
+		}
+		if (1000 < local_timer && local_timer < 1200)
+		{
+			map.circles_array[1].SetRadius(MAP_ACCELERATOR__SIZE / 2.f + (1200 - local_timer) / 200.f * 0.1f);
+			map.circles_array[2].SetRadius(MAP_ACCELERATOR__SIZE / 2.f - (1200 - local_timer) / 200.f * 0.1f);
+		}
+	}
+	else
+	{
+		map.circles_array[1].exist = true;
+		map.circles_array[2].exist = true;
+		map.circles_array[1].SetProperties(MAP_PROPERTY_UNBREAKABLE | MAP_PROPERTY_AGGRESSIVE | MAP_PROPERTY_KILLER);
+		map.circles_array[2].SetProperties(MAP_PROPERTY_UNBREAKABLE | MAP_PROPERTY_AGGRESSIVE | MAP_PROPERTY_KILLER);
+		map.circles_array[1].SetRadius(map.circles_array[1].GetRadius() + 0.0005f);
+
+		if (map.circles_array[2].GetRadius() > 0.1f) {
+			map.circles_array[2].SetRadius(map.circles_array[2].GetRadius() - 0.005f);
+		}
+		else {
+			if (map.circles_array[2].exist = true) {
+				AddEntity(Bomb(
+					MAP_ACCELERATOR__CENTER,
+					0.f,
+					AGGRESSIVE_ENTITY_HOST_ID,
+					AGGRESSIVE_ENTITY_HOST_ID,
+					0,
+					0.f,
+					0.f,
+					DEFAULT_FORCE_COLLISION_COEFFICIENT,
+					0.f,
+					map.circles_array[1].GetRadius(),
+					BOMB_STATUS_BOOM));
+			}
+			map.circles_array[2].exist = false;
+		}
+	}
+}
+
 #define MAP_TEST__CENTER (6.f)
 #define MAP_TEST__SIZE (2.f)
 void Game::CreateMapTest(std::vector<Vec2F>& ships_positions, std::vector<float>& ships_angles)
@@ -2260,6 +2363,77 @@ void Game::CreateMap13(std::vector<Vec2F>& ships_positions, std::vector<float>& 
 	ships_angles[3] = (float)M_PI_4 + ALL_MAPS__SPAWN_DELTA_ANGLE;
 
 	camera.SetPosition(MAP_BLACK_HOLE__CENTER);
+	camera.SetCoefficients(CAMERA_DEFAULT_MARGIN, 0.f);
+	camera.SetLowLimits(MAP_BLACK_HOLE__GRAV_GENS_EX_RADIUS, MAP_BLACK_HOLE__GRAV_GENS_EX_RADIUS);
+	camera.SetSize(MAP_BLACK_HOLE__SIZE);
+}
+
+void Game::CreateMap14(std::vector<Vec2F>& ships_positions, std::vector<float>& ships_angles)
+{
+	/* Generate map */
+
+	auto circles = std::vector<Map::Circle>(MAP_ACCELERATOR__CIRCLES_COUNT);
+	circles[0].Set(
+		MAP_ACCELERATOR__CENTER,
+		MAP_ACCELERATOR__SIZE,
+		MAP_PROPERTY_UNBREAKABLE
+	);
+	circles[1].Set(
+		MAP_ACCELERATOR__CENTER,
+		MAP_ACCELERATOR__SIZE / 2.f - 0.01f,
+		MAP_PROPERTY_UNBREAKABLE | MAP_PROPERTY_AGGRESSIVE
+	);
+	circles[2].Set(
+		MAP_ACCELERATOR__CENTER,
+		MAP_ACCELERATOR__SIZE / 2.f + 0.01f,
+		MAP_PROPERTY_UNBREAKABLE | MAP_PROPERTY_AGGRESSIVE
+	);
+
+	auto polys = std::vector<Map::Polygon>(MAP_ACCELERATOR__POLYGONS_COUNT);
+	const auto barrier_points_set = std::vector<Vec2F>{
+		Vec2F(MAP_ACCELERATOR__SIZE, 0.1f),
+		Vec2F(MAP_ACCELERATOR__SIZE / 2.f + 0.1f, 0.1f),
+		Vec2F(MAP_ACCELERATOR__SIZE / 2.f + 0.1f, -0.1f),
+		Vec2F(MAP_ACCELERATOR__SIZE, -0.1f)
+	};
+	const auto cutter_points_set = std::vector<Vec2F>{
+		Vec2F(MAP_ACCELERATOR__SIZE / 2.f - 0.1f, 0.f),
+		Vec2F(MAP_ACCELERATOR__SIZE / 2.f + 0.1f, 0.f),
+	};
+	for (int i = 0; i < 4; ++i) {
+		polys[i].Set(
+			Vec2F(MAP_ACCELERATOR__CENTER),
+			i * M_PI / 2.f,
+			Vec2F(1.f),
+			barrier_points_set,
+			MAP_PROPERTY_UNBREAKABLE
+		);
+		polys[i + 4].Set(
+			Vec2F(MAP_ACCELERATOR__CENTER),
+			i * M_PI / 2.f,
+			Vec2F(1.f),
+			cutter_points_set,
+			MAP_PROPERTY_AGGRESSIVE | MAP_PROPERTY_KILLER
+		);
+	}
+
+	map.Set(circles, polys);
+
+	/* Create entities */
+
+	/* Configure players */
+
+	ships_positions[0].Set(MAP_ACCELERATOR__CENTER - (MAP_ACCELERATOR__SIZE / 1.44f - 0.2f), MAP_ACCELERATOR__CENTER + (MAP_ACCELERATOR__SIZE / 1.44f - 0.2f));
+	ships_positions[1].Set(MAP_ACCELERATOR__CENTER + (MAP_ACCELERATOR__SIZE / 1.44f - 0.2f), MAP_ACCELERATOR__CENTER + (MAP_ACCELERATOR__SIZE / 1.44f - 0.2f));
+	ships_positions[2].Set(MAP_ACCELERATOR__CENTER + (MAP_ACCELERATOR__SIZE / 1.44f - 0.2f), MAP_ACCELERATOR__CENTER - (MAP_ACCELERATOR__SIZE / 1.44f - 0.2f));
+	ships_positions[3].Set(MAP_ACCELERATOR__CENTER - (MAP_ACCELERATOR__SIZE / 1.44f - 0.2f), MAP_ACCELERATOR__CENTER - (MAP_ACCELERATOR__SIZE / 1.44f - 0.2f));
+
+	ships_angles[0] = -(float)M_PI_4 + ALL_MAPS__SPAWN_DELTA_ANGLE;
+	ships_angles[1] = -(float)M_PI_2 - (float)M_PI_4 + ALL_MAPS__SPAWN_DELTA_ANGLE;
+	ships_angles[2] = (float)M_PI_2 + (float)M_PI_4 + ALL_MAPS__SPAWN_DELTA_ANGLE;
+	ships_angles[3] = (float)M_PI_4 + ALL_MAPS__SPAWN_DELTA_ANGLE;
+
+	camera.SetPosition(MAP_ACCELERATOR__CENTER);
 	camera.SetCoefficients(CAMERA_DEFAULT_MARGIN, 0.f);
 	camera.SetLowLimits(MAP_BLACK_HOLE__GRAV_GENS_EX_RADIUS, MAP_BLACK_HOLE__GRAV_GENS_EX_RADIUS);
 	camera.SetSize(MAP_BLACK_HOLE__SIZE);

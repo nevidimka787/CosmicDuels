@@ -144,6 +144,8 @@ turrets, mega lasers
 #define MAP_KALEIDOSCOPE		12u
 // map id
 #define MAP_BLACK_HOLE			13u
+// map id
+#define MAP_ACCELERATOR			14u
 
 	// map pull
 
@@ -203,7 +205,7 @@ turrets, mega lasers
 // how many times elements will be swapping
 #define GAME_RANDOM_ITERATIONS_COUNT			8u
 // count of maps
-#define GAME_MAPS_COUNT							14u
+#define GAME_MAPS_COUNT							15u
 // count of objects types
 #define GAME_OBJECTS_COUNT						1u
 // count og bonuses types

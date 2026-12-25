@@ -580,6 +580,7 @@ void Game::PollEvents()
 	case MAP_COLLIDER:			Event11();	return;
 	case MAP_KALEIDOSCOPE:		Event12();	return;
 	case MAP_BLACK_HOLE:		Event13();	return;
+	case MAP_ACCELERATOR:		Event14();	return;
 	}
 }
 
@@ -609,6 +610,7 @@ void Game::InitLevel()
 
 	switch (current_map_id)
 	{
+	case MAP_ACCELERATOR:		CreateMap14(ships_positions, ships_angles);	break;
 	case MAP_BLACK_HOLE:		CreateMap13(ships_positions, ships_angles);	break;
 	case MAP_KALEIDOSCOPE:		CreateMap12(ships_positions, ships_angles);	break;
 	case MAP_COLLIDER:			CreateMap11(ships_positions, ships_angles);	break;
