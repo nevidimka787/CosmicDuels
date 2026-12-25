@@ -114,7 +114,6 @@
 // 	*(uint32_t*)((uint8_t*)command_full_data + COMMAND_ID_LENGTH) = first_argument;
 // }
 
-
 // Command::Command(size_t command_length, void* command_full_data) : command_length(command_length)
 // {
 // 	this->command_full_data = malloc(command_length);

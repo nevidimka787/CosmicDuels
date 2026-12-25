@@ -1,0 +1,105 @@
+BasedOnStyle: Chromium
+ColumnLimit: 120
+Language: Cpp
+
+LineEnding: LF
+
+
+### Форматирование отступов и табуляции
+
+UseTab: Never                   # Только пробелы
+IndentWidth: 2                  # Размер отступа — 2 пробела
+TabWidth: 2                     # Размер таба (на всякий случай, для выравнивания)
+
+IndentCaseLabels: false         # без отступов у case
+IndentGotoLabels: false         # без отступов у goto-меток
+IndentPPDirectives: None        # директивы препроцессора выравниваются по началу строки
+
+### Выравнивание
+
+AlignConsecutiveMacros:
+  Enabled: true                 # выравнивать макросы по #define NAME value
+  AcrossEmptyLines: true        # допускать пустые строки между макросами.
+  AcrossComments: false         # комментарии прерывают выравнивание.
+
+AlignTrailingComments:
+  Kind: Always                  # выравнивать комментарии после кода
+  OverEmptyLines: 1             # допускать 1 пустую строку между блоками при выравнивании
+
+AlignAfterOpenBracket: Align    # выравниванием аргументов (функций и структур)
+
+
+### Фигурные скобки (Brace Wrapping)
+
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterEnum: false          # скобка после enum — на той же строке.
+  AfterUnion: false         # для union
+  AfterStruct: false        # для struct
+  AfterClass: false         # для class
+  SplitEmptyFunction: false # не разбивать пустую функцию на две строки: while (cond) {} - на самом деле выбора не было
+  BeforeElse: true
+  BeforeWhile: false
+
+
+### Короткие конструкции на одной строке
+
+AllowShortFunctionsOnASingleLine: Inline
+
+AllowShortIfStatementsOnASingleLine: Never  # даже однострочные if (с новой строки)
+
+AllowShortBlocksOnASingleLine: Empty        # только пустые блоки {} разрешены на одной строу
+
+AllowShortLoopsOnASingleLine: false         # for/while всегда с телом на новой строке
+
+
+### Форматирование аргументов и параметров
+
+
+BinPackParameters: BinPack                  # плотное размещение параметров в прототипах
+
+BinPackArguments: false                     # аргументы в вызове функции — не упаковывать, каждый на своей строке
+
+AllowAllArgumentsOnNextLine: true           # разрешить перенос всех аргументов на следующую строку, если не влезли
+
+
+### Пробелы и скобки
+
+BitFieldColonSpacing: Both                  # пробелы с обеих сторон от : в битовых полях.
+
+SpaceBeforeParens: Custom
+
+SpaceBeforeParensOptions:
+  AfterControlStatements: true              # пробел после if, while, for
+  AfterFunctionDeclarationName: false       # без пробела после имени функции в объявлении
+  AfterFunctionDefinitionName: false        # то же — в определении функции
+  AfterIfMacros: true                       # пробел после if в макросах: if (MACRO)
+
+SpaceBeforeSquareBrackets: false            # не ставить пробел перед [].
+
+SpaceInEmptyBlock: false                    # без пробела в { }.
+
+SpacesBeforeTrailingComments: 1             # один пробел перед комментарием после кода // comment
+
+
+### Комментарии
+
+ReflowComments: IndentOnly                  # только выравнивать по отступу, но не переносить внутри блока
+
+
+### Прочее
+
+DerivePointerAlignment: false               # указатели: * примыкает к типу, не к имени: char* buff
+PointerAlignment: Left
+
+AlignConsecutiveAssignments: false          # не выравнивать подряд идущие присваивания по знаку =
+IncludeBlocks: Preserve
+SortIncludes: Never
+InsertNewlineAtEOF: true
+
+
+### Testing
+
+# PenaltyBreakBeforeFirstCallParameter: 100000
+# BracedInitializerIndentWidth: 2
+# BreakBeforeElse: true
