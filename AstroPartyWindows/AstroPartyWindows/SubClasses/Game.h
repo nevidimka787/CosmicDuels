@@ -435,6 +435,9 @@ public:
 	// "Black Hole"
 	void Event13();
 
+	// "Accelerator"
+	void Event14();
+
 	void CreateMapTest(std::vector<Vec2F>& ships_positions, std::vector<float>& ships_angles);
 
 	// "Orbit"
@@ -478,6 +481,9 @@ public:
 
 	// "Black Hole"
 	void CreateMap13(std::vector<Vec2F>& ships_positions, std::vector<float>& ships_angles);
+
+	// "Accelerator"
+	void CreateMap14(std::vector<Vec2F>& ships_positions, std::vector<float>& ships_angles);
 
 	void CreateMapRoundResults(GameTypes::players_count_t players_count, GameTypes::score_t max_score, float cell_size);
 
