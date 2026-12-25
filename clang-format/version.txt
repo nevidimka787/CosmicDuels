@@ -1,0 +1,15 @@
+version:
+    clang-format  --version
+    clang-format version 22.0.0git (https://github.com/llvm/llvm-project.git 2cb1ecb94bb4e7f89494e59d25707fd9787ff98a)
+
+build:
+git clone --depth=1 --single-branch https://github.com/llvm/llvm-project.git
+cmake ../llvm \
+    -DLLVM_ENABLE_PROJECTS=clang \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DLLVM_BUILD_STATIC=true \
+    -DCLANG_BUILD_TOOLS_EXTRA=true \
+    -DCMAKE_EXE_LINKER_FLAGS="-static" \
+    -DCMAKE_CXX_LINK_FLAGS="-static"
+
+make clang-format
