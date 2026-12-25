@@ -1051,10 +1051,6 @@ public:
 	// that doesn't collect bonuses thats weren't in the bonus pool menu.
 	EngineTypes::Bonus::inventory_t CheckBonusPoolMenu(EngineTypes::Bonus::inventory_t inventory_template);
 
-	// The function returns a random bonus type.
-	EngineTypes::Bonus::inventory_t GenerateRandomBonus();
-	EngineTypes::Bonus::inventory_t GenerateRandomBonusAndRule();
-
 	/*
 	The function return random inventory.
 	There are no objects in inventory that not be indicated in the objects list.
